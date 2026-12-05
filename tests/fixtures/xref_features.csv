@@ -1,0 +1,9 @@
+,track_id,artists,album_name,track_name,popularity,duration_ms,explicit,danceability,energy,key,loudness,mode,speechiness,acousticness,instrumentalness,liveness,valence,tempo,time_signature,track_genre
+0,FFFFFFFFFFFFFFFFFFFF01,Ana Example,Album,"Halo Song",80,200000,False,0.5,0.6,1,-6.5,1,0.04,0.2,0.0,0.1,0.1,120.0,4,pop
+1,FFFFFFFFFFFFFFFFFFFF01,Ana Example,Album,"Halo Song",80,200000,False,0.5,0.6,1,-6.5,1,0.04,0.2,0.0,0.1,0.2,120.0,4,dance
+2,FFFFFFFFFFFFFFFFFFFF02,Ana Example,Album,"Halo Song",40,200000,False,0.5,0.6,1,-6.5,1,0.04,0.2,0.0,0.1,0.3,120.0,4,pop
+3,FFFFFFFFFFFFFFFFFFFF03,Zoë Placeholder,Album,"Night Drive - Remastered 2011",50,200000,False,0.5,0.6,1,-6.5,1,0.04,0.2,0.0,0.1,0.4,120.0,4,rock
+4,FFFFFFFFFFFFFFFFFFFF04,Beyoncé Test;Guest Star,Album,"Café del Mar",55,200000,False,0.5,0.6,1,-6.5,1,0.04,0.2,0.0,0.1,0.5,120.0,4,chill
+5,FFFFFFFFFFFFFFFFFFFF05,DJ Fixture,Album,"Summer (feat. Guest Star)",60,200000,False,0.5,0.6,1,-6.5,1,0.04,0.2,0.0,0.1,0.6,120.0,4,edm
+6,FFFFFFFFFFFFFFFFFFFF06,DJ Fixture,Album,"Dance - Remix",30,200000,False,0.5,0.6,1,-6.5,1,0.04,0.2,0.0,0.1,0.7,120.0,4,edm
+7,FFFFFFFFFFFFFFFFFFFF07,Ana Example,Album,"Lost [ft. Friend]",20,200000,False,0.5,0.6,1,-6.5,1,0.04,0.2,0.0,0.1,0.8,120.0,4,pop
