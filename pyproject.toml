@@ -1,0 +1,56 @@
+[project]
+name = "explore-spotify"
+version = "0.1.0"
+description = "Explore Spotify charts, audio features and your own listening history with DuckDB, Streamlit and a DuckDB-WASM site."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "duckdb>=1.1",
+    "typer>=0.12",
+    "rich>=13",
+    "pydantic-settings>=2.3",
+    "pandas>=2.2",
+    "pyarrow>=16",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    "scikit-learn>=1.5",
+    "networkx>=3.3",
+    "plotly>=5.22",
+    "kaleido>=0.2.1",
+    "streamlit>=1.38",
+    "spotipy>=2.24",
+    "requests>=2.32",
+]
+
+[project.optional-dependencies]
+kaggle = ["kaggle>=1.6"]
+
+[project.scripts]
+explore-spotify = "explore_spotify.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/explore_spotify"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+extend-exclude = ["site"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["B008"]  # typer.Option defaults
+
+[tool.ruff.lint.per-file-ignores]
+"src/explore_spotify/app/pages/*" = ["N999"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

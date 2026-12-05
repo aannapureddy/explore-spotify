@@ -1,0 +1,33 @@
+name: Feature
+description: A new capability (loader, mart, page, site feature)
+labels: ["type:feature"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should be possible after this lands, and why?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ]
+    validations:
+      required: true
+  - type: textarea
+    id: owns
+    attributes:
+      label: Owns (files)
+      description: Files/modules this issue creates or changes. Keeps parallel work conflict-free.
+  - type: input
+    id: page
+    attributes:
+      label: Streamlit page number (if any)
+  - type: textarea
+    id: deps
+    attributes:
+      label: Depends on
+      placeholder: "- #123"
