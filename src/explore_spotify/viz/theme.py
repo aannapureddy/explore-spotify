@@ -49,12 +49,21 @@ def _template() -> go.layout.Template:
     t = go.layout.Template()
     t.layout = go.Layout(
         font=dict(family=FONT, color=INK, size=13),
-        title=dict(font=dict(size=16), x=0, xanchor="left"),
+        title=dict(
+            font=dict(size=16),
+            x=0,
+            xanchor="left",
+            xref="paper",
+            y=1,
+            yref="container",
+            yanchor="top",
+            pad=dict(t=14),
+        ),
         colorway=CATEGORICAL,
         colorscale=dict(sequential=SEQUENTIAL_SCALE, diverging=DIVERGING_SCALE),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
-        margin=dict(l=8, r=8, t=48, b=8),
+        margin=dict(l=8, r=8, t=84, b=8),
         hovermode="closest",
         hoverlabel=dict(font=dict(family=FONT)),
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="left", x=0, title_text=""),
