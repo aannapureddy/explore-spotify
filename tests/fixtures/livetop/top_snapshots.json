@@ -1,0 +1,45 @@
+{
+  "_comment": "Hand-written, fictional Web API objects + two weekly top-item snapshots for page 40 tests. Not real data.",
+  "artists": [
+    {"id": "artistAAAAAAAAAAAAAAA1", "name": "The Placeholders", "genres": ["indie pop", "bedroom pop"], "followers": {"total": 12000}, "popularity": 55, "images": [{"url": "https://img.example/a1.jpg"}]},
+    {"id": "artistBBBBBBBBBBBBBBB2", "name": "Dummy Data", "genres": ["techno", "deep house"], "followers": {"total": 800}, "popularity": 31, "images": []},
+    {"id": "artistCCCCCCCCCCCCCCC3", "name": "Lorem Ipsum Trio", "genres": [], "followers": {"total": 50}, "popularity": 5, "images": []},
+    {"id": "artistDDDDDDDDDDDDDDD4", "name": "Mock Orchestra", "genres": ["classical"], "followers": {"total": 300000}, "popularity": 62, "images": [{"url": "https://img.example/a4.jpg"}]},
+    {"id": "artistEEEEEEEEEEEEEEE5", "name": "Stub Collective", "genres": ["indie pop", "indie rock"], "followers": {"total": 4500}, "popularity": 40, "images": []},
+    {"id": "artistFFFFFFFFFFFFFFF6", "name": "Null & Void", "genres": ["hip hop", "trap"], "followers": {"total": 2500000}, "popularity": 81, "images": [{"url": "https://img.example/a6.jpg"}]},
+    {"id": "artistGGGGGGGGGGGGGGG7", "name": "Beta Release", "genres": ["deep house", "edm"], "followers": {"total": 90000}, "popularity": 58, "images": []},
+    {"id": "artistHHHHHHHHHHHHHHH8", "name": "Fixture Kid", "genres": ["trap", "pop rap"], "followers": {"total": 700000}, "popularity": 70, "images": []}
+  ],
+  "tracks": [
+    {"id": "trackAAAAAAAAAAAAAAAA1", "type": "track", "name": "Sample Song", "artists": [{"id": "artistAAAAAAAAAAAAAAA1", "name": "The Placeholders"}], "album": {"id": "albumAAAAAAAAAAAAAAAA1", "name": "First Fixture", "release_date": "2021-05-07", "images": [{"url": "https://img.example/al1.jpg"}]}, "duration_ms": 201000, "explicit": false, "popularity": 60},
+    {"id": "trackBBBBBBBBBBBBBBBB2", "type": "track", "name": "Test Pattern", "artists": [{"id": "artistBBBBBBBBBBBBBBB2", "name": "Dummy Data"}, {"id": "artistGGGGGGGGGGGGGGG7", "name": "Beta Release"}], "album": {"id": "albumBBBBBBBBBBBBBBBB2", "name": "Stubs", "release_date": "2019", "images": []}, "duration_ms": 333000, "explicit": true, "popularity": 25},
+    {"id": "trackCCCCCCCCCCCCCCCC3", "type": "track", "name": "Null Hypothesis", "artists": [{"id": "artistFFFFFFFFFFFFFFF6", "name": "Null & Void"}], "album": {"id": "albumCCCCCCCCCCCCCCCC3", "name": "Significance", "release_date": "2023-11", "images": [{"url": "https://img.example/al3.jpg"}]}, "duration_ms": 180000, "explicit": true, "popularity": 77},
+    {"id": "trackDDDDDDDDDDDDDDDD4", "type": "track", "name": "Mocking Bird", "artists": [{"id": "artistHHHHHHHHHHHHHHH8", "name": "Fixture Kid"}], "album": {"id": "albumDDDDDDDDDDDDDDDD4", "name": "Doubles", "release_date": "2024-02-01", "images": [{"url": "https://img.example/al4.jpg"}]}, "duration_ms": 150000, "explicit": false, "popularity": 68}
+  ],
+  "top": {
+    "2024-03-02": {
+      "artist": {
+        "short_term":  ["artistBBBBBBBBBBBBBBB2", "artistAAAAAAAAAAAAAAA1", "artistCCCCCCCCCCCCCCC3", "artistEEEEEEEEEEEEEEE5", "artistFFFFFFFFFFFFFFF6"],
+        "medium_term": ["artistAAAAAAAAAAAAAAA1", "artistBBBBBBBBBBBBBBB2", "artistDDDDDDDDDDDDDDD4", "artistEEEEEEEEEEEEEEE5"],
+        "long_term":   ["artistAAAAAAAAAAAAAAA1", "artistDDDDDDDDDDDDDDD4", "artistEEEEEEEEEEEEEEE5", "artistFFFFFFFFFFFFFFF6"]
+      },
+      "track": {
+        "short_term":  ["trackBBBBBBBBBBBBBBBB2", "trackAAAAAAAAAAAAAAAA1", "trackCCCCCCCCCCCCCCCC3"],
+        "medium_term": ["trackAAAAAAAAAAAAAAAA1", "trackBBBBBBBBBBBBBBBB2"],
+        "long_term":   ["trackAAAAAAAAAAAAAAAA1"]
+      }
+    },
+    "2024-03-09": {
+      "artist": {
+        "short_term":  ["artistAAAAAAAAAAAAAAA1", "artistFFFFFFFFFFFFFFF6", "artistBBBBBBBBBBBBBBB2", "artistGGGGGGGGGGGGGGG7", "artistHHHHHHHHHHHHHHH8"],
+        "medium_term": ["artistAAAAAAAAAAAAAAA1", "artistBBBBBBBBBBBBBBB2", "artistEEEEEEEEEEEEEEE5", "artistFFFFFFFFFFFFFFF6"],
+        "long_term":   ["artistAAAAAAAAAAAAAAA1", "artistDDDDDDDDDDDDDDD4", "artistEEEEEEEEEEEEEEE5", "artistFFFFFFFFFFFFFFF6"]
+      },
+      "track": {
+        "short_term":  ["trackAAAAAAAAAAAAAAAA1", "trackCCCCCCCCCCCCCCCC3", "trackDDDDDDDDDDDDDDDD4"],
+        "medium_term": ["trackAAAAAAAAAAAAAAAA1", "trackCCCCCCCCCCCCCCCC3"],
+        "long_term":   ["trackAAAAAAAAAAAAAAAA1", "trackBBBBBBBBBBBBBBBB2"]
+      }
+    }
+  }
+}
