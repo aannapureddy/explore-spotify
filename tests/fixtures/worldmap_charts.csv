@@ -1,0 +1,35 @@
+title,rank,date,artist,url,region,chart,trend,streams
+Alpha,1,2020-01-06,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,Global,top200,SAME_POSITION,1000
+Beta,2,2020-01-06,"Star One, Guest",https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb2,Global,top200,SAME_POSITION,800
+Delta,3,2020-01-06,Star Two,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb4,Global,top200,SAME_POSITION,500
+Alpha,1,2020-01-07,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,Global,top200,SAME_POSITION,1000
+Beta,2,2020-01-07,"Star One, Guest",https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb2,Global,top200,SAME_POSITION,800
+Delta,3,2020-01-07,Star Two,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb4,Global,top200,SAME_POSITION,500
+Alpha,1,2020-01-13,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,Global,top200,SAME_POSITION,1000
+Beta,2,2020-01-13,"Star One, Guest",https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb2,Global,top200,SAME_POSITION,800
+Delta,3,2020-01-13,Star Two,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb4,Global,top200,SAME_POSITION,500
+Delta,1,2020-01-20,Star Two,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb4,Global,top200,MOVE_UP,1000
+Alpha,2,2020-01-20,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,Global,top200,MOVE_DOWN,900
+Alpha,1,2020-01-06,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,United States,top200,SAME_POSITION,100
+Gamma,2,2020-01-06,Local Hero,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb3,United States,top200,NEW_ENTRY,90
+Beta,3,2020-01-06,"Star One, Guest",https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb2,United States,top200,SAME_POSITION,50
+Gamma,1,2020-01-07,Local Hero,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb3,United States,top200,MOVE_UP,120
+Alpha,2,2020-01-07,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,United States,top200,MOVE_DOWN,100
+Beta,3,2020-01-07,"Star One, Guest",https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb2,United States,top200,SAME_POSITION,50
+Alpha,1,2020-01-13,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,United States,top200,MOVE_UP,150
+Gamma,2,2020-01-13,Local Hero,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb3,United States,top200,MOVE_DOWN,100
+Beta,3,2020-01-13,"Star One, Guest",https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb2,United States,top200,SAME_POSITION,40
+Alpha,1,2020-01-20,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,United States,top200,SAME_POSITION,130
+Delta,2,2020-01-20,Star Two,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb4,United States,top200,NEW_ENTRY,120
+Alpha,1,2020-01-06,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,United Kingdom,top200,SAME_POSITION,50
+Delta,2,2020-01-06,Star Two,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb4,United Kingdom,top200,SAME_POSITION,40
+Alpha,1,2020-01-07,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,United Kingdom,top200,SAME_POSITION,50
+Delta,2,2020-01-07,Star Two,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb4,United Kingdom,top200,SAME_POSITION,45
+Delta,1,2020-01-20,Star Two,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb4,United Kingdom,top200,MOVE_UP,60
+Alpha,2,2020-01-20,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,United Kingdom,top200,MOVE_DOWN,30
+Alpha,1,2020-01-06,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,Luxembourg,top200,SAME_POSITION,5
+Alpha,1,2020-01-13,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,Luxembourg,top200,SAME_POSITION,6
+Alpha,1,2020-01-20,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,Luxembourg,top200,SAME_POSITION,7
+Gamma,1,2020-01-06,Local Hero,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb3,Brazil,top200,NEW_ENTRY,70
+Alpha,2,2020-01-06,Star One,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb1,Brazil,top200,SAME_POSITION,60
+Delta,1,2020-01-06,Star Two,https://open.spotify.com/track/0bbbbbbbbbbbbbbbbbbbb4,United States,viral50,NEW_ENTRY,
