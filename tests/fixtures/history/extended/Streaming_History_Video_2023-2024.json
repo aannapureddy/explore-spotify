@@ -1,0 +1,27 @@
+[
+  {
+    "ts": "2023-11-11T20:00:00Z",
+    "platform": "android",
+    "ms_played": 600000,
+    "conn_country": "US",
+    "ip_addr": "192.0.2.10",
+    "master_metadata_track_name": null,
+    "master_metadata_album_artist_name": null,
+    "master_metadata_album_album_name": null,
+    "spotify_track_uri": null,
+    "episode_name": "Video Episode: Live Coding",
+    "episode_show_name": "The Imaginary Podcast",
+    "spotify_episode_uri": "spotify:episode:0FixtureEpisodeV111111",
+    "audiobook_title": null,
+    "audiobook_uri": null,
+    "audiobook_chapter_uri": null,
+    "audiobook_chapter_title": null,
+    "reason_start": "trackdone",
+    "reason_end": "endplay",
+    "shuffle": false,
+    "skipped": false,
+    "offline": false,
+    "offline_timestamp": null,
+    "incognito_mode": false
+  }
+]
