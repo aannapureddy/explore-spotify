@@ -1,0 +1,15 @@
+title,rank,date,artist,url,region,chart,trend,streams
+Song Alpha,1,2020-01-01,Artist One,https://open.spotify.com/track/0aaaaaaaaaaaaaaaaaaaa1,Global,top200,SAME_POSITION,1500000
+"Song Beta, Part 2",2,2020-01-01,"Artist Two, Artist Three",https://open.spotify.com/track/0aaaaaaaaaaaaaaaaaaaa2,Global,top200,MOVE_UP,1200000
+Song Gamma,3,2020-01-01,"Tyler, The Creator, Artist One",https://open.spotify.com/track/0aaaaaaaaaaaaaaaaaaaa3,Global,top200,NEW_ENTRY,900000
+Song Alpha (Remastered),1,2020-01-02,Artist One,https://open.spotify.com/track/0aaaaaaaaaaaaaaaaaaaa1,Global,top200,SAME_POSITION,1400000
+"Song Beta, Part 2",2,2020-01-02,"Artist Two, Artist Three",https://open.spotify.com/track/0aaaaaaaaaaaaaaaaaaaa2,Global,top200,SAME_POSITION,1100000
+Song Alpha,1,2020-01-01,Artist One,https://open.spotify.com/track/0aaaaaaaaaaaaaaaaaaaa1,United States,top200,MOVE_UP,400000
+Song Delta,2,2020-01-01,아이유,https://open.spotify.com/track/0aaaaaaaaaaaaaaaaaaaa4?si=abc123,United States,top200,MOVE_DOWN,350000
+Song Delta,2,2020-01-01,아이유,https://open.spotify.com/track/0aaaaaaaaaaaaaaaaaaaa4,United States,top200,MOVE_DOWN,340000
+Song Epsilon,1,2020-01-01,Король и Шут,https://open.spotify.com/track/0aaaaaaaaaaaaaaaaaaaa5,Czechia,viral50,NEW_ENTRY,
+Song Gamma,2,2020-01-01,"Tyler, The Creator, Artist One",https://open.spotify.com/track/0aaaaaaaaaaaaaaaaaaaa3,Czechia,viral50,MOVE_UP,
+Song Alpha,1,2020-01-01,Artist One,https://open.spotify.com/track/0aaaaaaaaaaaaaaaaaaaa1,united kingdom,viral50,SAME_POSITION,
+Song Zeta,1,2020-01-01,Artist Four,https://open.spotify.com/track/0aaaaaaaaaaaaaaaaaaaa6,Atlantis,top200,NEW_ENTRY,1000
+Song Zeta,1,2020-01-02,Artist Four,https://open.spotify.com/track/0aaaaaaaaaaaaaaaaaaaa6,Atlantis,top200,SAME_POSITION,900
+Song Eta,3,2020-01-02,Artist Five,,Global,top200,NEW_ENTRY,800000

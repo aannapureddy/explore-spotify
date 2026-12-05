@@ -9,9 +9,10 @@ CREATE TABLE IF NOT EXISTS table_registry (
 );
 
 -- Text normalisation used for cross-source matching (lowercase, accents stripped,
--- punctuation removed, whitespace collapsed).
+-- punctuation removed, whitespace collapsed). Non-Latin letters (CJK, Cyrillic, Thai, ...) are kept so
+-- e.g. '아이유' and 'Король и Шут' get distinct keys instead of all collapsing to ''.
 CREATE OR REPLACE MACRO norm_text(s) AS
-    trim(regexp_replace(regexp_replace(lower(strip_accents(coalesce(s, ''))), '[^a-z0-9 ]', ' ', 'g'), '\s+', ' ', 'g'));
+    trim(regexp_replace(regexp_replace(lower(strip_accents(coalesce(s, ''))), '[^\p{L}\p{M}\p{N} ]', ' ', 'g'), '\s+', ' ', 'g'));
 
 -- Synthetic artist key for sources that only carry names (charts, history, features dataset).
 -- Spotify artist ids (22 chars base62) are used as-is when known.
