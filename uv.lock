@@ -347,7 +347,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "duckdb", specifier = ">=1.1" },
+    { name = "duckdb", specifier = ">=1.2" },
     { name = "kaggle", marker = "extra == 'kaggle'", specifier = ">=1.6" },
     { name = "kaleido", specifier = ">=0.2.1" },
     { name = "networkx", specifier = ">=3.3" },

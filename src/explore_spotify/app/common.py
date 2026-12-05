@@ -69,6 +69,12 @@ def require_data(tables: Sequence[str], hint: str) -> None:
         st.stop()
 
 
-def plot(fig, **kwargs) -> None:
-    """Render a Plotly figure full-width with the project theme."""
-    st.plotly_chart(fig, use_container_width=True, **kwargs)
+def plot(fig, **kwargs):
+    """Render a Plotly figure full-width with the project theme.
+
+    Returns whatever ``st.plotly_chart`` returns, e.g. the selection event when called with
+    ``on_select="rerun"`` (pass a ``key`` too).
+    """
+    kwargs.pop("use_container_width", None)  # deprecated in Streamlit >= 1.4x
+    kwargs.setdefault("width", "stretch")
+    return st.plotly_chart(fig, **kwargs)
