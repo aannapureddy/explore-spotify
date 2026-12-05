@@ -187,6 +187,14 @@ def test_page_renders_with_data(page_db):
         at.radio(key="wm_metric").set_value(metric).run()
         assert not at.exception, (metric, [e.value for e in at.exception])
 
+    at.radio(key="wm_metric").set_value("track").run()
+    assert at.slider(key="wm_named").value == wm.DEFAULT_NAMED == 3
+    hint = "secondary encoding"
+    assert not any(hint in c.value for c in at.sidebar.caption)
+    at.slider(key="wm_named").set_value(5).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert any(hint in c.value for c in at.sidebar.caption)
+
     at.radio(key="wm_mode").set_value("Animated").run()
     assert not at.exception, [e.value for e in at.exception]
     at.radio(key="wm_step").set_value(1).run()

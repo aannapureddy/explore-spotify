@@ -33,9 +33,14 @@ with st.sidebar:
         "Colour by", list(wm.METRICS), format_func=lambda k: wm.METRICS[k].label, key="wm_metric"
     )
     mode = st.radio("Mode", ["Single week", "Animated"], horizontal=True, key="wm_mode")
-    n_named = 7
+    n_named = wm.DEFAULT_NAMED
     if wm.METRICS[metric].kind == "categorical":
-        n_named = st.slider("Named #1s (rest = Other)", 1, wm.MAX_NAMED, wm.MAX_NAMED, key="wm_named")
+        n_named = st.slider("Named #1s (rest = Other)", 1, wm.MAX_NAMED, wm.DEFAULT_NAMED, key="wm_named")
+        if n_named > wm.DEFAULT_NAMED:
+            st.caption(
+                f"More than {wm.DEFAULT_NAMED} hues are hard to tell apart on a map: "
+                "use hover and the legend as the secondary encoding."
+            )
     scope_label = st.selectbox("Zoom", list(wm.SCOPES), key="wm_scope")
     small = st.checkbox(
         "Markers for small countries", value=True, help="Luxembourg, Singapore, Hong Kong, ... at centroids"

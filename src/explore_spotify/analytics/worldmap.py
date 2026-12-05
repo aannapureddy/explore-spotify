@@ -19,7 +19,10 @@ import plotly.graph_objects as go
 from explore_spotify.viz import theme
 
 OTHER = "Other"
-MAX_NAMED = 7  # named categories on the map (+ "Other")
+MAX_NAMED = 7  # most named categories on the map (+ "Other")
+# Default named categories on maps: CONTRIBUTING caps all-pairs forms (maps, scatter) at 3 hues for
+# colour-vision safety; up to MAX_NAMED is opt-in, with hover + legend as the secondary encoding.
+DEFAULT_NAMED = 3
 
 # Countries too small to see on Plotly's 110m world map (or missing from it entirely). Shown as markers
 # at their centroid (countries.lat/lon) on top of the choropleth.
@@ -367,7 +370,7 @@ def map_figure(
     df: pd.DataFrame,
     metric: str,
     *,
-    n_named: int = MAX_NAMED,
+    n_named: int = DEFAULT_NAMED,
     small_markers: bool = True,
     scope: str = "world",
     title: str | None = None,
@@ -387,7 +390,7 @@ def animated_map_figure(
     df: pd.DataFrame,
     metric: str,
     *,
-    n_named: int = MAX_NAMED,
+    n_named: int = DEFAULT_NAMED,
     small_markers: bool = True,
     scope: str = "world",
     title: str | None = None,
