@@ -20,7 +20,7 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from explore_spotify import db
+from explore_spotify import db, resolve
 from explore_spotify.config import get_settings
 
 app = typer.Typer(help="Explore Spotify data with DuckDB.", no_args_is_help=True, add_completion=False)
@@ -89,7 +89,8 @@ def query(
 
 @app.command()
 def doctor() -> None:
-    """Show configuration, every registered table with its privacy level and row count."""
+    """Show configuration, every registered table with its privacy level and row count, and track
+    resolution coverage per source."""
     s = get_settings()
     console.print(f"Database: [bold]{s.database}[/] ({'exists' if s.database.exists() else 'missing'})")
     console.print(
@@ -103,6 +104,7 @@ def doctor() -> None:
         colour = "red" if vis == "private" else "green"
         table.add_row(name, f"[{colour}]{vis}[/]", source, f"{db.row_count(con, name):,}")
     console.print(table)
+    resolve.print_coverage(con, console)
 
 
 @app.command(name="app")
