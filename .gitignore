@@ -1,5 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
 
-*.pyc
-*.xml
-*.xml
-*.xml
+# Local data: DuckDB files, raw downloads, personal exports, token caches
+data/*
+!data/.gitkeep
+*.duckdb
+*.duckdb.wal
+.spotify_cache
+.cache
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Generated static-site data
+site/data/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
