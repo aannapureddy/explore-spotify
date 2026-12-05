@@ -1,0 +1,54 @@
+{
+  "_comment": "Hand-written, fictional Web API responses for tests. Ids are made up (22 chars like real ones).",
+  "user": {"id": "fixture_user", "display_name": "Fixture User"},
+  "artists": {
+    "artistAAAAAAAAAAAAAAA1": {"id": "artistAAAAAAAAAAAAAAA1", "type": "artist", "name": "The Placeholders", "genres": ["indie pop", "bedroom pop"], "followers": {"total": 12000}, "popularity": 55, "images": [{"url": "https://img.example/a1.jpg"}]},
+    "artistBBBBBBBBBBBBBBB2": {"id": "artistBBBBBBBBBBBBBBB2", "type": "artist", "name": "Dummy Data", "genres": ["techno"], "followers": {"total": 800}, "popularity": 31, "images": []},
+    "artistCCCCCCCCCCCCCCC3": {"id": "artistCCCCCCCCCCCCCCC3", "type": "artist", "name": "Lorem Ipsum Trio", "genres": [], "followers": {"total": 42}, "popularity": 5, "images": [{"url": "https://img.example/c3.jpg"}]},
+    "artistDDDDDDDDDDDDDDD4": {"id": "artistDDDDDDDDDDDDDDD4", "type": "artist", "name": "Mock Orchestra", "genres": ["classical"], "followers": {"total": 99000}, "popularity": 70, "images": [{"url": "https://img.example/d4.jpg"}]}
+  },
+  "tracks": {
+    "trackAAAAAAAAAAAAAAAA1": {"id": "trackAAAAAAAAAAAAAAAA1", "type": "track", "name": "Sample Song", "artists": [{"id": "artistAAAAAAAAAAAAAAA1", "name": "The Placeholders"}], "album": {"id": "albumAAAAAAAAAAAAAAAA1", "name": "First Fixture", "release_date": "2021-05-07", "images": [{"url": "https://img.example/al1.jpg"}]}, "duration_ms": 201000, "explicit": false, "popularity": 60},
+    "trackBBBBBBBBBBBBBBBB2": {"id": "trackBBBBBBBBBBBBBBBB2", "type": "track", "name": "Test Pattern", "artists": [{"id": "artistBBBBBBBBBBBBBBB2", "name": "Dummy Data"}, {"id": "artistAAAAAAAAAAAAAAA1", "name": "The Placeholders"}], "album": {"id": "albumBBBBBBBBBBBBBBBB2", "name": "Stubs", "release_date": "2019", "images": []}, "duration_ms": 333000, "explicit": true, "popularity": 40},
+    "trackCCCCCCCCCCCCCCCC3": {"id": "trackCCCCCCCCCCCCCCCC3", "type": "track", "name": "Null Hypothesis", "artists": [{"id": "artistCCCCCCCCCCCCCCC3", "name": "Lorem Ipsum Trio"}], "album": {"id": "albumCCCCCCCCCCCCCCCC3", "name": "Dolor", "release_date": "2023-11", "images": [{"url": "https://img.example/al3.jpg"}]}, "duration_ms": 180500, "explicit": false, "popularity": 12},
+    "trackDDDDDDDDDDDDDDDD4": {"id": "trackDDDDDDDDDDDDDDDD4", "type": "track", "name": "Symphony No. 0", "artists": [{"id": "artistDDDDDDDDDDDDDDD4", "name": "Mock Orchestra"}], "album": {"id": "albumDDDDDDDDDDDDDDDD4", "name": "Movements", "release_date": "2010-01-01", "images": [{"url": "https://img.example/al4.jpg"}]}, "duration_ms": 600000, "explicit": false, "popularity": 50},
+    "trackEEEEEEEEEEEEEEEE5": {"id": "trackEEEEEEEEEEEEEEEE5", "type": "track", "name": "Unknown Featuring", "artists": [{"id": "artistAAAAAAAAAAAAAAA1", "name": "The Placeholders"}, {"id": "artistZZZZZZZZZZZZZZZ9", "name": "Gone Artist"}], "album": {"id": "albumAAAAAAAAAAAAAAAA1", "name": "First Fixture", "release_date": "2021-05-07", "images": [{"url": "https://img.example/al1.jpg"}]}, "duration_ms": 150000, "explicit": false, "popularity": 33}
+  },
+  "top": {
+    "artist": {
+      "short_term": ["artistBBBBBBBBBBBBBBB2", "artistAAAAAAAAAAAAAAA1", "artistCCCCCCCCCCCCCCC3"],
+      "medium_term": ["artistAAAAAAAAAAAAAAA1", "artistBBBBBBBBBBBBBBB2"],
+      "long_term": ["artistAAAAAAAAAAAAAAA1"]
+    },
+    "track": {
+      "short_term": ["trackBBBBBBBBBBBBBBBB2", "trackCCCCCCCCCCCCCCCC3", "trackAAAAAAAAAAAAAAAA1"],
+      "medium_term": ["trackAAAAAAAAAAAAAAAA1", "trackBBBBBBBBBBBBBBBB2"],
+      "long_term": ["trackAAAAAAAAAAAAAAAA1", "trackEEEEEEEEEEEEEEEE5"]
+    }
+  },
+  "recent": [
+    {"played_at": "2024-03-02T09:15:00.500Z", "track": "trackBBBBBBBBBBBBBBBB2", "context": {"type": "playlist", "uri": "spotify:playlist:playlistAAAAAAAAAAAAA1"}},
+    {"played_at": "2024-03-02T09:10:00.000Z", "track": "trackAAAAAAAAAAAAAAAA1", "context": {"type": "album", "uri": "spotify:album:albumAAAAAAAAAAAAAAAA1"}},
+    {"played_at": "2024-03-01T22:00:00.000Z", "track": "trackCCCCCCCCCCCCCCCC3", "context": null}
+  ],
+  "playlists": [
+    {
+      "id": "playlistAAAAAAAAAAAAA1", "name": "Fixture Mix", "owner": {"id": "fixture_user", "display_name": "Fixture User"},
+      "public": false, "collaborative": false, "description": "made up", "snapshot_id": "snapA1",
+      "items": [
+        {"track": "trackAAAAAAAAAAAAAAAA1", "added_at": "2023-01-01T00:00:00Z", "added_by": "fixture_user"},
+        {"track": "trackDDDDDDDDDDDDDDDD4", "added_at": "2023-01-02T00:00:00Z", "added_by": "fixture_user"},
+        {"local": {"id": null, "type": "track", "name": "My Demo.mp3", "artists": [{"id": null, "name": "Me"}], "album": {"name": ""}, "duration_ms": 90000, "is_local": true}, "added_at": "2023-01-03T00:00:00Z", "added_by": "fixture_user"},
+        {"track": null, "added_at": "2023-01-04T00:00:00Z", "added_by": "fixture_user"},
+        {"track": "trackEEEEEEEEEEEEEEEE5", "added_at": "2023-01-05T00:00:00Z", "added_by": "friend_user"}
+      ]
+    },
+    {
+      "id": "playlistBBBBBBBBBBBBB2", "name": "Shared Stubs", "owner": {"id": "friend_user", "display_name": "Friend"},
+      "public": true, "collaborative": true, "description": "", "snapshot_id": "snapB1",
+      "items": [
+        {"track": "trackBBBBBBBBBBBBBBBB2", "added_at": "2022-06-01T12:00:00Z", "added_by": "friend_user"}
+      ]
+    }
+  ]
+}
