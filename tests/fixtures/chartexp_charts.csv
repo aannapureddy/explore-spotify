@@ -1,0 +1,22 @@
+title,rank,date,artist,url,region,chart,trend,streams
+Blinding Lights,1,2020-01-06,The Weeknd,https://open.spotify.com/track/0ceTrackA0000000000000,Global,top200,SAME_POSITION,1900000
+Levitating (feat. DaBaby),2,2020-01-06,"Dua Lipa, DaBaby",https://open.spotify.com/track/0ceTrackB0000000000000,Global,top200,SAME_POSITION,1800000
+Despacito,3,2020-01-06,"Luis Fonsi, Daddy Yankee",https://open.spotify.com/track/0ceTrackC0000000000000,Global,top200,SAME_POSITION,1700000
+Blinding Lights,1,2020-01-07,The Weeknd,https://open.spotify.com/track/0ceTrackA0000000000000,Global,top200,SAME_POSITION,1900000
+Levitating (feat. DaBaby),2,2020-01-07,"Dua Lipa, DaBaby",https://open.spotify.com/track/0ceTrackB0000000000000,Global,top200,SAME_POSITION,1800000
+Despacito,3,2020-01-07,"Luis Fonsi, Daddy Yankee",https://open.spotify.com/track/0ceTrackC0000000000000,Global,top200,SAME_POSITION,1700000
+Levitating (feat. DaBaby),1,2020-01-13,"Dua Lipa, DaBaby",https://open.spotify.com/track/0ceTrackB0000000000000,Global,top200,MOVE_UP,1900000
+Blinding Lights,2,2020-01-13,The Weeknd,https://open.spotify.com/track/0ceTrackA0000000000000,Global,top200,MOVE_DOWN,1800000
+Dance Monkey,3,2020-01-13,Tones And I,https://open.spotify.com/track/0ceTrackD0000000000000,Global,top200,NEW_ENTRY,1700000
+Levitating (feat. DaBaby),1,2020-01-14,"Dua Lipa, DaBaby",https://open.spotify.com/track/0ceTrackB0000000000000,Global,top200,SAME_POSITION,1900000
+Dance Monkey,2,2020-01-14,Tones And I,https://open.spotify.com/track/0ceTrackD0000000000000,Global,top200,MOVE_UP,1800000
+Blinding Lights,1,2020-01-27,The Weeknd,https://open.spotify.com/track/0ceTrackA0000000000000,Global,top200,NEW_ENTRY,1900000
+Levitating (feat. DaBaby),2,2020-01-27,"Dua Lipa, DaBaby",https://open.spotify.com/track/0ceTrackB0000000000000,Global,top200,MOVE_DOWN,1800000
+Blinding Lights,1,2020-01-06,The Weeknd,https://open.spotify.com/track/0ceTrackA0000000000000,United States,top200,SAME_POSITION,500000
+Despacito,2,2020-01-06,"Luis Fonsi, Daddy Yankee",https://open.spotify.com/track/0ceTrackC0000000000000,United States,top200,SAME_POSITION,400000
+Despacito,1,2020-01-07,"Luis Fonsi, Daddy Yankee",https://open.spotify.com/track/0ceTrackC0000000000000,United States,top200,MOVE_UP,500000
+Blinding Lights,2,2020-01-07,The Weeknd,https://open.spotify.com/track/0ceTrackA0000000000000,United States,top200,MOVE_DOWN,400000
+Despacito,1,2020-01-06,"Luis Fonsi, Daddy Yankee",https://open.spotify.com/track/0ceTrackC0000000000000,Brazil,top200,SAME_POSITION,200000
+Dance Monkey,1,2020-01-06,Tones And I,https://open.spotify.com/track/0ceTrackD0000000000000,Global,viral50,NEW_ENTRY,
+Blinding Lights,2,2020-01-06,The Weeknd,https://open.spotify.com/track/0ceTrackA0000000000000,Global,viral50,SAME_POSITION,
+Blinding Lights,5,2020-01-20,The Weeknd,https://open.spotify.com/track/0ceTrackA0000000000000,Global,viral50,MOVE_DOWN,
