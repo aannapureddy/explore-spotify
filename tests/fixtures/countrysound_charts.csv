@@ -1,0 +1,17 @@
+title,rank,date,artist,url,region,chart,trend,streams
+Happy Song,1,2020-01-01,Sunny Band,https://open.spotify.com/track/CSND000000000000000001,Global,top200,SAME_POSITION,300
+Sad Song,2,2020-01-01,Rainy Duo,https://open.spotify.com/track/CSND000000000000000002,Global,top200,SAME_POSITION,100
+Happy Song,1,2020-01-02,Sunny Band,https://open.spotify.com/track/CSND000000000000000001,Global,top200,SAME_POSITION,300
+Sad Song,2,2020-01-02,Rainy Duo,https://open.spotify.com/track/CSND000000000000000002,Global,top200,SAME_POSITION,100
+Sad Song,1,2021-01-01,Rainy Duo,https://open.spotify.com/track/CSND000000000000000002,Global,top200,MOVE_UP,300
+Happy Song,2,2021-01-01,Sunny Band,https://open.spotify.com/track/CSND000000000000000001,Global,top200,MOVE_DOWN,100
+Mystery Hit,1,2020-01-01,Nobody Known,https://open.spotify.com/track/CSND000000000000000009,United States,top200,SAME_POSITION,200
+Happy Song,2,2020-01-01,Sunny Band,https://open.spotify.com/track/CSND000000000000000001,United States,top200,SAME_POSITION,100
+White Noise,3,2020-01-01,Static,https://open.spotify.com/track/CSND000000000000000003,United States,top200,SAME_POSITION,100
+Mystery Hit,1,2021-01-01,Nobody Known,https://open.spotify.com/track/CSND000000000000000009,United States,top200,SAME_POSITION,300
+Sad Song,2,2021-01-01,Rainy Duo,https://open.spotify.com/track/CSND000000000000000002,United States,top200,SAME_POSITION,100
+Mystery Hit,1,2020-01-01,Nobody Known,https://open.spotify.com/track/CSND000000000000000009,Brazil,top200,SAME_POSITION,950
+Happy Song,2,2020-01-01,Sunny Band,https://open.spotify.com/track/CSND000000000000000001,Brazil,top200,SAME_POSITION,50
+Happy Song,1,2020-02-01,Sunny Band,https://open.spotify.com/track/CSND000000000000000001,United Kingdom,top200,SAME_POSITION,200
+Sad Song,2,2020-02-01,Rainy Duo,https://open.spotify.com/track/CSND000000000000000002,United Kingdom,top200,SAME_POSITION,200
+Sad Song,1,2020-01-01,Rainy Duo,https://open.spotify.com/track/CSND000000000000000002,United States,viral50,NEW_ENTRY,
