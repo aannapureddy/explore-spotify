@@ -1,0 +1,13 @@
+play_key,ts,ms_played,content_type,track_id,track_name,artist_name,album_name,episode_name,show_name,skipped,conn_country
+w01,2022-06-01 10:03:00+00,180000,track,WrapOne0000000000000a,One,Alpha,First LP,,,false,US
+w02,2022-06-02 10:03:00+00,180000,track,WrapOne0000000000000a,One,Alpha,First LP,,,false,US
+w03,2023-01-10 08:04:00+00,240000,track,WrapOne0000000000000a,One,Alpha,First LP,,,false,US
+w04,2023-01-11 08:04:00+00,240000,track,WrapTwo0000000000000b,Two,Beta,B Side,,,false,US
+w05,2023-01-12 08:04:00+00,240000,track,WrapOne0000000000000a,One,Alpha,First LP,,,false,US
+w06,2023-01-12 09:04:00+00,240000,track,WrapThree00000000000c,Three,Alpha,Second LP,,,false,US
+w07,2023-03-05 20:10:00+00,360000,track,WrapLong000000000000d,Long,Gamma,G LP,,,false,GB
+w08,2023-03-06 20:00:10+00,10000,track,WrapTwo0000000000000b,Two,Beta,B Side,,,,US
+w09,2023-03-06 20:01:00+00,50000,track,WrapTwo0000000000000b,Two,Beta,B Side,,,true,US
+w10,2023-03-06 20:05:00+00,20000,track,WrapOne0000000000000a,One,Alpha,First LP,,,false,US
+w11,2023-07-01 12:00:15+00,15000,track,WrapBlip000000000000e,Blip,Delta,,,,false,US
+w12,2023-07-02 12:30:00+00,1800000,episode,,,,,Ep 1,Some Show,false,US

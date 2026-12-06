@@ -41,3 +41,28 @@ def table_cmd(
     target = out or get_settings().data_dir / "exports" / f"{name}.{fmt}"
     export_table(con, name, target, fmt)
     console.print(f"[green]Wrote[/] {target}")
+
+
+@app.command("site")
+def site_cmd(
+    out: Path = typer.Option(Path("site/data"), "--out", "-o", help="Output directory for the site data."),
+    budget_mb: float = typer.Option(50.0, "--budget-mb", help="Fail if the export is bigger than this."),
+) -> None:
+    """Export the public, allowlisted datasets for the static site (Parquet + manifest.json)."""
+    from explore_spotify.export import ExportError, export_site
+
+    con = db.connect(read_only=True)
+    try:
+        manifest = export_site(con, out, budget_bytes=int(budget_mb * 1024 * 1024))
+    except ExportError as exc:
+        console.print(f"[red]Export refused:[/] {exc}")
+        raise typer.Exit(1) from exc
+    finally:
+        con.close()
+    for d in manifest["datasets"]:
+        capped = " [yellow](capped)[/]" if d["capped"] else ""
+        console.print(f"  {d['name']:<22} {d['rows']:>10,} rows {d['bytes'] / 1e6:>7.2f} MB{capped}")
+    console.print(
+        f"[green]Wrote[/] {len(manifest['datasets'])} datasets to {out} "
+        f"({manifest['total_bytes'] / 1e6:.1f} MB)"
+    )

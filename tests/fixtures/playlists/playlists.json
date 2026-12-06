@@ -1,0 +1,46 @@
+{
+  "_comment": "Hand-written, fictional Web API objects for page 41 (Playlist Analyzer) tests. Not real data.",
+  "artists": [
+    {"id": "artistAAAAAAAAAAAAAAA1", "name": "The Placeholders", "genres": ["indie pop", "bedroom pop"], "followers": {"total": 12000}, "popularity": 55, "images": []},
+    {"id": "artistBBBBBBBBBBBBBBB2", "name": "Dummy Data", "genres": ["techno", "deep house"], "followers": {"total": 800}, "popularity": 31, "images": []},
+    {"id": "artistCCCCCCCCCCCCCCC3", "name": "Mock Orchestra", "genres": ["classical"], "followers": {"total": 300000}, "popularity": 62, "images": []},
+    {"id": "artistDDDDDDDDDDDDDDD4", "name": "Null & Void", "genres": ["hip hop", "trap"], "followers": {"total": 2500000}, "popularity": 81, "images": []}
+  ],
+  "tracks": [
+    {"id": "track01AAAAAAAAAAAAAAA", "name": "Fake Sunrise", "artist": 0, "release_date": "2019-05-01", "duration_ms": 200000, "explicit": false},
+    {"id": "track02AAAAAAAAAAAAAAA", "name": "Mock Groove", "artist": 1, "release_date": "2015", "duration_ms": 300000, "explicit": false},
+    {"id": "track03AAAAAAAAAAAAAAA", "name": "Test Pattern", "artist": 1, "release_date": "2021-02", "duration_ms": 240000, "explicit": true},
+    {"id": "track04AAAAAAAAAAAAAAA", "name": "Placeholder Anthem (feat. Dummy Data)", "artist": 0, "extra_artist": 1, "release_date": "2019-05-01", "duration_ms": 180000, "explicit": false},
+    {"id": "track05AAAAAAAAAAAAAAA", "name": "Stub Symphony", "artist": 2, "release_date": "1998", "duration_ms": 420000, "explicit": false},
+    {"id": "track06AAAAAAAAAAAAAAA", "name": "Lorem Song", "artist": 3, "release_date": "2010-01-01", "duration_ms": 210000, "explicit": true},
+    {"id": "track07AAAAAAAAAAAAAAA", "name": "Null Pointer", "artist": 3, "release_date": "2022", "duration_ms": 190000, "explicit": true},
+    {"id": "track08AAAAAAAAAAAAAAA", "name": "Lorem Song - Remastered 2011", "artist": 3, "release_date": "2011", "duration_ms": 211000, "explicit": true},
+    {"id": "track09AAAAAAAAAAAAAAA", "name": "Synthetic Hit", "artist": 0, "release_date": "2023-06-30", "duration_ms": 170000, "explicit": false},
+    {"id": "track10AAAAAAAAAAAAAAA", "name": "Dummy Ballad", "artist": 2, "release_date": "2020", "duration_ms": 260000, "explicit": false}
+  ],
+  "playlists": [
+    {"id": "plMorningRunAAAAAAAAA1", "name": "Morning Run", "owner": "fixture_me", "owner_name": "Fixture Me", "public": true, "collaborative": false,
+     "items": [["track01AAAAAAAAAAAAAAA", "2023-01-05T08:00:00Z"], ["track02AAAAAAAAAAAAAAA", "2023-01-20T08:00:00Z"], ["track03AAAAAAAAAAAAAAA", "2023-02-02T08:00:00Z"],
+               ["track04AAAAAAAAAAAAAAA", "2023-02-03T08:00:00Z"], ["track01AAAAAAAAAAAAAAA", "2023-03-01T08:00:00Z"], ["track05AAAAAAAAAAAAAAA", "2023-03-15T08:00:00Z"]]},
+    {"id": "plRunLiteAAAAAAAAAAAA2", "name": "Run Lite", "owner": "fixture_me", "owner_name": "Fixture Me", "public": false, "collaborative": false,
+     "items": [["track01AAAAAAAAAAAAAAA", "2023-04-01T10:00:00Z"], ["track02AAAAAAAAAAAAAAA", "2023-04-01T10:00:00Z"], ["track03AAAAAAAAAAAAAAA", "2023-04-01T10:00:00Z"],
+               ["track04AAAAAAAAAAAAAAA", "2023-04-01T10:00:00Z"]]},
+    {"id": "plChillMixAAAAAAAAAAA3", "name": "Chill Mix", "owner": "friend_one", "owner_name": "Friend One", "public": false, "collaborative": true,
+     "items": [["track06AAAAAAAAAAAAAAA", "2022-11-11T20:00:00Z"], ["track07AAAAAAAAAAAAAAA", "2022-11-12T20:00:00Z"], ["track03AAAAAAAAAAAAAAA", "2023-01-02T20:00:00Z"],
+               ["track08AAAAAAAAAAAAAAA", "2023-01-03T20:00:00Z"], ["local:Home Demo|Me Myself", "2023-01-04T20:00:00Z"]]},
+    {"id": "plHitsTodayAAAAAAAAAA4", "name": "Hits Today", "owner": "spotify", "owner_name": "Spotify", "public": true, "collaborative": false,
+     "items": [["track01AAAAAAAAAAAAAAA", "2024-06-01T00:00:00Z"], ["track09AAAAAAAAAAAAAAA", "2024-06-01T00:00:00Z"], ["track10AAAAAAAAAAAAAAA", "2024-06-01T00:00:00Z"]]},
+    {"id": "plBrokenAAAAAAAAAAAAA5", "name": "Broken", "owner": "fixture_me", "owner_name": "Fixture Me", "public": false, "collaborative": false,
+     "tracks_total": 3, "items": []},
+    {"id": "plOldStuffAAAAAAAAAAA6", "name": "Old Stuff", "owner": "fixture_me", "owner_name": "Fixture Me", "public": true, "collaborative": false,
+     "items": [["track10AAAAAAAAAAAAAAA", "1970-01-01T00:00:00Z"], ["track05AAAAAAAAAAAAAAA", "2015-06-01T00:00:00Z"]]}
+  ],
+  "features": [
+    {"track_id": "track01AAAAAAAAAAAAAAA", "name": "Fake Sunrise", "artist": "The Placeholders", "genre": "indie-pop",
+     "danceability": 0.8, "energy": 0.9, "speechiness": 0.05, "acousticness": 0.1, "instrumentalness": 0.0, "liveness": 0.1, "valence": 0.9},
+    {"track_id": "track05AAAAAAAAAAAAAAA", "name": "Stub Symphony", "artist": "Mock Orchestra", "genre": "classical",
+     "danceability": 0.2, "energy": 0.3, "speechiness": 0.03, "acousticness": 0.9, "instrumentalness": 0.9, "liveness": 0.2, "valence": 0.3},
+    {"track_id": "featLoremSongAAAAAAAAA", "name": "Lorem Song", "artist": "Null & Void", "genre": "hip-hop",
+     "danceability": 0.7, "energy": 0.6, "speechiness": 0.3, "acousticness": 0.2, "instrumentalness": 0.0, "liveness": 0.15, "valence": 0.5}
+  ]
+}
