@@ -109,7 +109,8 @@ The rules that keep personal data out of anything shareable:
   text is scanned for `FROM` / `JOIN` targets so it can't read anything it didn't declare.
 * **verify-site.** Before deploy, `export verify-site site/data` re-checks the written folder on its own:
   each dataset's sources must be public *now* and the folder may hold only the manifest and the files it
-  lists. The Pages workflow runs it on a database built from public data only.
+  lists. The Pages workflow downloads the aggregated export from the `site-data` GitHub Release
+  (`scripts/publish_site_data.sh` uploads it) and runs this check before deploying.
 * Your data lives in `data/` (gitignored), alongside the OAuth token cache. The history loader never
   reads the identifying fields in the export (`ip_addr`, `user_agent_decrypted`, `username`, ...).
 

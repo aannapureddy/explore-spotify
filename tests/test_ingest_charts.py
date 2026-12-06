@@ -176,29 +176,41 @@ def test_cli_path(db_file, sample_csv):
     con.close()
 
 
-def test_cli_default_download_is_cached(db_file, sample_csv, monkeypatch):
+def test_cli_url_download_is_cached_and_default_needs_credentials(db_file, sample_csv, tmp_path, monkeypatch):
+    """Kaggle closed anonymous downloads: no PATH/--url means the Kaggle API (or help + exit 1)."""
+    for var in ("KAGGLE_USERNAME", "KAGGLE_KEY", "KAGGLE_API_TOKEN"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("KAGGLE_CONFIG_DIR", str(tmp_path / "no-kaggle"))
     calls = []
 
     def fake_download(url, dest):
         calls.append((url, dest.name))
         dest.parent.mkdir(parents=True, exist_ok=True)
-        if dest.suffix == ".gz":
-            with open(sample_csv, "rb") as src, gzip.open(dest, "wb") as dst:
-                shutil.copyfileobj(src, dst)
-        else:
-            with zipfile.ZipFile(dest, "w") as zf:
-                zf.write(sample_csv, "charts.csv")
+        with open(sample_csv, "rb") as src, gzip.open(dest, "wb") as dst:
+            shutil.copyfileobj(src, dst)
         return dest
 
     monkeypatch.setattr(charts, "download", fake_download)
-    assert runner.invoke(app, ["ingest", "charts"]).exit_code == 0
-    assert calls == [(charts.DEFAULT_URL, "spotify-charts.zip")]
+    result = runner.invoke(app, ["ingest", "charts"])
+    assert result.exit_code == 1
+    assert "kaggle.com/datasets" in result.output
+    assert calls == []  # no doomed anonymous request
+
+    mirror = "https://example.org/mirror/charts.csv.gz"
+    result = runner.invoke(app, ["ingest", "charts", "--url", mirror])
+    assert result.exit_code == 0, result.output
+    assert calls == [(mirror, "charts.csv.gz")]
+    assert runner.invoke(app, ["ingest", "charts", "--url", mirror]).exit_code == 0
+    assert len(calls) == 1  # cached
+
+    # A zip already in data/raw/charts (e.g. from an earlier --kaggle run) is reused without credentials.
+    raw = tmp_path / "raw" / "charts"
+    raw.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(raw / "spotify-charts.zip", "w") as zf:
+        zf.write(sample_csv, "charts.csv")
     result = runner.invoke(app, ["ingest", "charts"])
     assert result.exit_code == 0, result.output
-    assert len(calls) == 1  # cached
-    result = runner.invoke(app, ["ingest", "charts", "--url", "https://example.org/mirror/charts.csv.gz"])
-    assert result.exit_code == 0, result.output
-    assert calls[-1] == ("https://example.org/mirror/charts.csv.gz", "charts.csv.gz")
+    assert len(calls) == 1
 
 
 def test_cli_kaggle_without_credentials(db_file, tmp_path, monkeypatch):
