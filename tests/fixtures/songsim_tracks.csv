@@ -1,0 +1,14 @@
+,track_id,artists,album_name,track_name,popularity,duration_ms,explicit,danceability,energy,key,loudness,mode,speechiness,acousticness,instrumentalness,liveness,valence,tempo,time_signature,track_genre
+0,SSIM000000000000000001,Alpha,Hits,Seed Song,70,200000,False,0.80,0.85,0,-5.0,1,0.06,0.10,0.00,0.12,0.80,120.0,4,pop
+1,SSIM000000000000000001,Alpha,Hits,Seed Song,70,200000,False,0.80,0.85,0,-5.0,1,0.06,0.10,0.00,0.12,0.80,120.0,4,dance
+2,SSIM000000000000000002,Alpha,Deluxe,Seed Song,30,200000,False,0.80,0.85,0,-5.0,1,0.06,0.10,0.00,0.12,0.80,120.0,4,pop
+3,SSIM000000000000000003,Beta,Mirror,Twin,60,210000,False,0.79,0.84,7,-5.2,1,0.06,0.11,0.00,0.13,0.78,121.0,4,pop
+4,SSIM000000000000000004,Alpha;Gamma,Family,Cousin,50,205000,False,0.78,0.82,0,-5.5,1,0.07,0.12,0.00,0.15,0.75,118.0,4,pop
+5,SSIM000000000000000005,Delta,Riffs,Rock Near,55,220000,False,0.76,0.88,2,-4.8,1,0.05,0.08,0.01,0.14,0.76,125.0,4,rock
+6,SSIM000000000000000006,Epsilon,Calm,Quiet,40,300000,False,0.20,0.10,3,-25.0,0,0.04,0.95,0.90,0.10,0.10,70.0,3,classical
+7,SSIM000000000000000007,Zeta,Drift,Ambient,30,400000,False,0.25,0.20,9,-20.0,0,0.03,0.85,0.95,0.11,0.12,80.0,4,ambient
+8,SSIM000000000000000008,Eta,Soft,Chill Pop,10,190000,False,0.70,0.60,5,-8.0,1,0.05,0.30,0.00,0.10,0.65,110.0,4,pop
+9,SSIM000000000000000009,Theta,Noise,Metal,45,230000,True,0.35,0.97,4,-3.0,0,0.12,0.01,0.30,0.35,0.25,170.0,4,metal
+10,SSIM000000000000000010,Iota,Tape,Lo Fi,35,150000,False,0.60,0.35,10,-12.0,0,0.08,0.60,0.70,0.12,0.40,85.0,4,ambient
+11,SSIM000000000000000011,Beta,Best Of,Twin - Remastered 2011,20,210000,False,0.79,0.84,7,-5.2,1,0.06,0.11,0.00,0.13,0.78,121.0,4,pop
+12,SSIM000000000000000012,Kappa,Unplugged,Ballad,50,250000,False,0.45,0.30,2,-10.0,1,0.03,0.80,0.00,0.10,0.35,75.0,4,acoustic
