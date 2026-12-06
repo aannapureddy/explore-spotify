@@ -1,0 +1,8 @@
+title,rank,date,artist,url,region,chart,trend,streams
+"Filler",1,2017-01-01,"Filler Artist",https://open.spotify.com/track/CHART000000000000000F8,United States,top200,NEW_ENTRY,10
+"Sunny Hit",1,2020-01-01,"Pop Star",https://open.spotify.com/track/CHART000000000000000C1,United States,top200,SAME_POSITION,1000
+"Sunny Hit",1,2020-01-02,"Pop Star",https://open.spotify.com/track/CHART000000000000000C1,United States,top200,SAME_POSITION,1000
+"Charts Only",2,2020-03-10,"Pop Star",https://open.spotify.com/track/CHART000000000000000C9,United States,top200,NEW_ENTRY,500
+"Global Smash",1,2020-06-15,"World Act",https://open.spotify.com/track/TASTE0000000000000004,Global,top200,NEW_ENTRY,3000
+"Deep Cut",1,2020-01-05,"Indie Band",https://open.spotify.com/track/TASTE0000000000000003,United States,viral50,NEW_ENTRY,
+"Filler",1,2021-12-31,"Filler Artist",https://open.spotify.com/track/CHART000000000000000F8,United States,top200,SAME_POSITION,10
