@@ -1,0 +1,49 @@
+title,rank,date,artist,url,region,chart,trend,streams
+Old Song,1,2020-01-06,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Global,top200,SAME_POSITION,1000
+Old Song,1,2020-01-13,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Global,top200,SAME_POSITION,1000
+Old Song,1,2020-01-20,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Global,top200,SAME_POSITION,1000
+Old Song,1,2020-01-27,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Global,top200,SAME_POSITION,1000
+Old Song,1,2020-02-03,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Global,top200,SAME_POSITION,1000
+Old Song,1,2020-02-10,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Global,top200,SAME_POSITION,1000
+Old Song,1,2020-02-17,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Global,top200,SAME_POSITION,1000
+Old Song,1,2020-01-06,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,United States,top200,SAME_POSITION,1000
+Old Song,1,2020-01-13,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,United States,top200,SAME_POSITION,1000
+Old Song,1,2020-01-20,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,United States,top200,SAME_POSITION,1000
+Old Song,1,2020-01-27,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,United States,top200,SAME_POSITION,1000
+Old Song,1,2020-02-03,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,United States,top200,SAME_POSITION,1000
+Old Song,1,2020-02-10,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,United States,top200,SAME_POSITION,1000
+Old Song,1,2020-02-17,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,United States,top200,SAME_POSITION,1000
+Old Song,1,2020-01-06,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,United Kingdom,top200,SAME_POSITION,1000
+Old Song,1,2020-01-13,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,United Kingdom,top200,SAME_POSITION,1000
+Old Song,1,2020-01-20,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,United Kingdom,top200,SAME_POSITION,1000
+Old Song,1,2020-01-27,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,United Kingdom,top200,SAME_POSITION,1000
+Old Song,1,2020-02-03,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,United Kingdom,top200,SAME_POSITION,1000
+Old Song,1,2020-02-10,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,United Kingdom,top200,SAME_POSITION,1000
+Old Song,1,2020-02-17,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,United Kingdom,top200,SAME_POSITION,1000
+Old Song,1,2020-01-06,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Brazil,top200,SAME_POSITION,1000
+Old Song,1,2020-01-13,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Brazil,top200,SAME_POSITION,1000
+Old Song,1,2020-02-03,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Brazil,top200,SAME_POSITION,1000
+Old Song,1,2020-02-10,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Brazil,top200,SAME_POSITION,1000
+Old Song,1,2020-02-17,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Brazil,top200,SAME_POSITION,1000
+Old Song,1,2020-01-27,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Luxembourg,top200,SAME_POSITION,1000
+Old Song,1,2020-02-03,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Luxembourg,top200,SAME_POSITION,1000
+Old Song,1,2020-02-10,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Luxembourg,top200,SAME_POSITION,1000
+Old Song,1,2020-02-17,Veteran,https://open.spotify.com/track/0cccccccccccccccccccc1,Luxembourg,top200,SAME_POSITION,1000
+Traveler,5,2020-01-20,Wanderer,https://open.spotify.com/track/0cccccccccccccccccccc2,United Kingdom,top200,NEW_ENTRY,500
+Traveler,4,2020-01-27,Wanderer,https://open.spotify.com/track/0cccccccccccccccccccc2,United Kingdom,top200,MOVE_UP,450
+Traveler,12,2020-01-27,Wanderer,https://open.spotify.com/track/0cccccccccccccccccccc2,United States,top200,NEW_ENTRY,300
+Traveler,3,2020-02-03,Wanderer,https://open.spotify.com/track/0cccccccccccccccccccc2,United States,top200,MOVE_UP,800
+Traveler,40,2020-01-27,Wanderer,https://open.spotify.com/track/0cccccccccccccccccccc2,Global,top200,NEW_ENTRY,2000
+Traveler,20,2020-02-03,Wanderer,https://open.spotify.com/track/0cccccccccccccccccccc2,Global,top200,MOVE_UP,2500
+Traveler,50,2020-02-03,Wanderer,https://open.spotify.com/track/0cccccccccccccccccccc2,Brazil,top200,NEW_ENTRY,100
+Traveler,9,2020-02-10,Wanderer,https://open.spotify.com/track/0cccccccccccccccccccc2,Luxembourg,top200,NEW_ENTRY,50
+Slow Spread,2,2020-01-20,Drifter,https://open.spotify.com/track/0cccccccccccccccccccc3,United States,top200,NEW_ENTRY,900
+Slow Spread,2,2020-01-27,Drifter,https://open.spotify.com/track/0cccccccccccccccccccc3,United States,top200,SAME_POSITION,950
+Slow Spread,6,2020-01-27,Drifter,https://open.spotify.com/track/0cccccccccccccccccccc3,United Kingdom,top200,NEW_ENTRY,400
+Slow Spread,1,2020-01-27,Drifter,https://open.spotify.com/track/0cccccccccccccccccccc3,Global,top200,NEW_ENTRY,5000
+Slow Spread,7,2020-02-17,Drifter,https://open.spotify.com/track/0cccccccccccccccccccc3,Brazil,top200,NEW_ENTRY,200
+Lux Local,2,2020-01-27,Lux Band,https://open.spotify.com/track/0cccccccccccccccccccc4,Luxembourg,top200,NEW_ENTRY,80
+Lux Local,2,2020-02-03,Lux Band,https://open.spotify.com/track/0cccccccccccccccccccc4,Luxembourg,top200,SAME_POSITION,70
+Same Day,20,2020-02-03,"Twins, Guest",https://open.spotify.com/track/0cccccccccccccccccccc5,United States,top200,NEW_ENTRY,100
+Same Day,30,2020-02-03,"Twins, Guest",https://open.spotify.com/track/0cccccccccccccccccccc5,United Kingdom,top200,NEW_ENTRY,200
+Same Day,1,2020-01-13,"Twins, Guest",https://open.spotify.com/track/0cccccccccccccccccccc5,Brazil,viral50,NEW_ENTRY,

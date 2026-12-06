@@ -1,0 +1,14 @@
+track_id,name,artist,country,position,start,end,streams,friday_streams
+0cccccccccccccccccccc1,Jingle Test,Santa Band,us,1,2018-12-01,2018-12-31,1000,
+0cccccccccccccccccccc1,Jingle Test,Santa Band,us,1,2019-01-01,2019-01-05,100,
+0cccccccccccccccccccc1,Jingle Test,Santa Band,us,1,2019-12-01,2019-12-31,1000,
+0cccccccccccccccccccc1,Jingle Test,Santa Band,gb,1,2018-12-01,2018-12-31,1000,
+0cccccccccccccccccccc1,Jingle Test,Santa Band,gb,1,2019-12-01,2019-12-31,1000,
+0cccccccccccccccccccc2,Evergreen,Steady Act,us,2,2018-01-01,2018-03-14,500,
+0cccccccccccccccccccc2,Evergreen,Steady Act,us,2,2018-03-16,2019-12-31,500,
+0cccccccccccccccccccc2,Evergreen,Steady Act,gb,2,2018-01-01,2019-12-31,1500,
+0cccccccccccccccccccc2,Evergreen,Steady Act,global,1,2018-01-01,2019-12-31,500,700
+0cccccccccccccccccccc3,Sunny Days,Beach Crew,us,3,2018-07-01,2018-07-31,800,
+0cccccccccccccccccccc3,Sunny Days,Beach Crew,us,3,2019-07-01,2019-07-31,800,
+0cccccccccccccccccccc4,Falling Leaves,Autumn Kid,us,4,2018-10-01,2018-12-31,600,
+0cccccccccccccccccccc4,Falling Leaves,Autumn Kid,us,4,2019-01-01,2019-01-31,300,
