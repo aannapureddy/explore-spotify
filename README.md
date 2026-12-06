@@ -213,8 +213,9 @@ rules are enforced in code and tests:
   declared sources. A private or unregistered source aborts the export, and the query text is scanned so it
   can't read anything undeclared.
 * **`verify-site`.** It independently re-checks an exported folder before deploy: every source must be
-  public and there must be no unexpected files. The GitHub Pages workflow builds its database from the two
-  public datasets only and runs this check before publishing.
+  public and there must be no unexpected files. The GitHub Pages workflow deploys only the aggregated
+  export attached to the `site-data` release (published with `scripts/publish_site_data.sh`) and runs
+  this check before publishing. Raw Kaggle data is never redistributed.
 
 ## Data caveats
 

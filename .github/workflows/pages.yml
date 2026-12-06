@@ -1,8 +1,9 @@
 name: Deploy site
 
-# Rebuilds the public DuckDB-WASM site from the public datasets (Kaggle Spotify Charts dump +
-# Hugging Face tracks dataset) and deploys it to GitHub Pages. No personal data is ever involved:
-# the export is allowlisted and `export verify-site` re-checks every source is registered public.
+# Deploys the public DuckDB-WASM site. Kaggle no longer serves the charts dataset anonymously, so
+# the site's data is the small, aggregated, allowlisted Parquet export (never raw Kaggle data),
+# attached to the `site-data` GitHub Release by `scripts/publish_site_data.sh`. Before deploying,
+# `export verify-site` re-checks every dataset's sources against the table registry.
 
 on:
   workflow_dispatch:
@@ -11,9 +12,6 @@ on:
     paths:
       - "site/**"
       - "src/explore_spotify/export.py"
-      - "src/explore_spotify/sql/**"
-      - "src/explore_spotify/ingest/charts.py"
-      - "src/explore_spotify/ingest/tracks.py"
       - ".github/workflows/pages.yml"
 
 permissions:
@@ -28,11 +26,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 15
     env:
       EXPLORE_SPOTIFY_DATA_DIR: ${{ github.workspace }}/data
-      # Runners have 16 GB RAM; DuckDB spills to disk past this cap.
-      EXPLORE_SPOTIFY_DUCKDB_MEMORY_LIMIT: 6GB
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -41,27 +38,17 @@ jobs:
       - name: Install
         run: uv sync --locked --python 3.12
 
-      - name: Cache raw downloads
-        uses: actions/cache@v4
-        with:
-          path: data/raw
-          key: raw-datasets-v1
-
-      - name: Build database from public datasets
+      - name: Fetch site data from the site-data release
         run: |
+          mkdir -p site/data
+          gh release download site-data --repo "$GITHUB_REPOSITORY" --dir site/data --clobber
+          ls -la site/data
+
+      - name: Verify the data is public-only
+        run: |
+          # An empty, freshly initialised database carries the full table registry.
           uv run explore-spotify init
-          uv run explore-spotify ingest tracks
-          uv run explore-spotify ingest charts
-          # The charts zip is extracted into data/raw; drop the 3.5 GB CSV once loaded to save disk.
-          rm -f data/raw/charts/*.csv
-          uv run explore-spotify build
-          uv run explore-spotify doctor
-
-      - name: Export site data
-        run: |
-          uv run explore-spotify export site --out site/data
           uv run explore-spotify export verify-site site/data
-          du -sh site/data
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

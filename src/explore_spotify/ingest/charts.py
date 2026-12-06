@@ -6,11 +6,11 @@ Source: the Kaggle dataset *Spotify Charts* by Dhruvil Dave (``dhruvildave/spoti
 
 Usage::
 
-    explore-spotify ingest charts                     # download (no credentials needed) + load everything
-    explore-spotify ingest charts --sample 200000     # first 200k rows only (quick dev load)
-    explore-spotify ingest charts --since 2021-01-01  # a date range
-    explore-spotify ingest charts path/to/charts.csv  # or .zip / .csv.gz you already have
+    explore-spotify ingest charts path/to/archive.zip # zip from the Kaggle page (or .csv / .csv.gz)
     explore-spotify ingest charts --kaggle            # download via the Kaggle API (`kaggle` extra + creds)
+    explore-spotify ingest charts                     # same as --kaggle when credentials exist, else help
+    explore-spotify ingest charts PATH --sample 200000     # first 200k rows only (quick dev load)
+    explore-spotify ingest charts PATH --since 2021-01-01  # a date range
     explore-spotify ingest charts --url URL           # any other public mirror (.zip/.csv/.csv.gz)
 
 Everything happens in DuckDB SQL (``read_csv`` -> staging -> upserts) inside one transaction, so a full
@@ -42,9 +42,9 @@ from explore_spotify.config import get_settings
 
 CLI_NAME = "charts"
 KAGGLE_DATASET = "dhruvildave/spotify-charts"
-# Kaggle's public download endpoint serves public datasets without credentials (it redirects to a
-# signed storage URL). It is the default source; `--kaggle` (authenticated API) and `--url` are fallbacks.
-DEFAULT_URL = f"https://www.kaggle.com/api/v1/datasets/download/{KAGGLE_DATASET}"
+# Kaggle stopped serving anonymous downloads (late 2026: the public endpoint returns 404), so the data
+# comes from a manually downloaded zip, the authenticated Kaggle API (`--kaggle`), or `--url` mirrors.
+KAGGLE_PAGE = f"https://www.kaggle.com/datasets/{KAGGLE_DATASET}"
 DEFAULT_FILE = "spotify-charts.zip"
 REQUIRED_COLUMNS = ("title", "rank", "date", "artist", "url", "region", "chart", "trend", "streams")
 CSV_TYPES = {
@@ -388,10 +388,8 @@ KAGGLE_HELP = f"""\
      ~/.kaggle/kaggle.json (chmod 600), or export KAGGLE_USERNAME and KAGGLE_KEY.
   3. explore-spotify ingest charts --kaggle
 
-No credentials? [bold]explore-spotify ingest charts[/] (no arguments) downloads the same public
-dataset anonymously from {DEFAULT_URL}
-Or download it in a browser from https://www.kaggle.com/datasets/{KAGGLE_DATASET} and run
-[bold]explore-spotify ingest charts path/to/archive.zip[/]"""
+No API token? Download the zip in a browser (free Kaggle account) from {KAGGLE_PAGE}
+and run [bold]explore-spotify ingest charts path/to/archive.zip[/]"""
 
 
 def download_with_kaggle(dest_dir: Path) -> Path | None:
@@ -443,10 +441,10 @@ def _print_result(r: LoadResult) -> None:
 @app.callback(invoke_without_command=True, context_settings={"allow_interspersed_args": True})
 def charts(
     path: Path | None = typer.Argument(
-        None, help="charts.csv / .csv.gz / Kaggle .zip. Omit to download the public dataset."
+        None, help="charts.csv / .csv.gz / Kaggle .zip. Omit to download with the Kaggle API (needs creds)."
     ),
     kaggle: bool = typer.Option(False, "--kaggle", help="Download with the Kaggle API (needs creds)."),
-    url: str | None = typer.Option(None, "--url", help=f"Download from this URL [default: {DEFAULT_URL}]"),
+    url: str | None = typer.Option(None, "--url", help="Download from a mirror URL (.zip/.csv/.gz)."),
     sample: int | None = typer.Option(None, "--sample", min=1, help="Load only the first N rows."),
     since: datetime | None = typer.Option(None, formats=["%Y-%m-%d"], help="Only dates >= this."),
     until: datetime | None = typer.Option(None, formats=["%Y-%m-%d"], help="Only dates <= this."),
@@ -455,14 +453,14 @@ def charts(
     """Load the historical Spotify Charts into DuckDB (idempotent)."""
     raw = get_settings().raw_dir / "charts"
     if path is None:
-        if kaggle:
+        if not url:
             path = raw / f"{KAGGLE_DATASET.split('/')[1]}.zip"
             if refresh or not path.exists():
                 path = download_with_kaggle(raw)
                 if path is None:
                     raise typer.Exit(1)
         else:
-            src = url or DEFAULT_URL
+            src = url
             path = raw / _file_name_for(src)
             if refresh or not path.exists():
                 console.print(f"Downloading {src}\n  -> {path}")

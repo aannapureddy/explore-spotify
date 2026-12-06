@@ -18,10 +18,19 @@ The site reads `site/data/*.parquet` and `site/data/manifest.json` (gitignored).
 public, allowlisted export (private tables are refused):
 
 ```bash
-uv run explore-spotify ingest charts    # Kaggle Spotify Charts
+uv run explore-spotify ingest charts path/to/archive.zip   # Kaggle Spotify Charts (or --kaggle with an API token)
 uv run explore-spotify ingest tracks    # HF spotify-tracks-dataset
 uv run explore-spotify build            # marts
 uv run explore-spotify export site --out site/data   # ~10 MB
+```
+
+## Publish
+
+GitHub Pages deploys `site/` plus the data attached to the `site-data` release. To refresh that data
+from your local database (public tables only; `verify-site` runs first):
+
+```bash
+scripts/publish_site_data.sh   # export → verify → upload to the site-data release → trigger pages.yml
 ```
 
 ## Serve locally
