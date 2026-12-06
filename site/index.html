@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore Spotify</title>
+  <meta name="description" content="Spotify charts 2017-2021 and audio features, queried in your browser with DuckDB-WASM.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ccircle cx=%278%27 cy=%278%27 r=%277%27 fill=%27%23257de0%27/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./css/style.css">
+  <!-- Third-party modules, pinned to exact versions. jsdelivr's +esm builds pin their own dependencies
+       (Plot 0.6.17 -> d3 7.9.0, duckdb-wasm 1.32.0 -> apache-arrow 17.0.0); the world TopoJSON URL is in js/geo.js. -->
+  <script type="importmap">
+  {
+    "imports": {
+      "duckdb": "https://cdn.jsdelivr.net/npm/@duckdb/duckdb-wasm@1.32.0/+esm",
+      "plot": "https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.17/+esm",
+      "topojson": "https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm"
+    }
+  }
+  </script>
+  <script>
+    // Apply a saved theme before first paint (no flash).
+    try {
+      const t = localStorage.getItem("explore-spotify-theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    } catch (e) { /* storage unavailable */ }
+  </script>
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <a class="brand" href="#/map">explore<span>-</span>spotify</a>
+      <nav class="tabs" aria-label="Pages">
+        <a href="#/map" data-route="map">World map</a>
+        <a href="#/charts" data-route="charts">Charts</a>
+        <a href="#/features" data-route="features">Audio features</a>
+        <a href="#/sql" data-route="sql">SQL</a>
+      </nav>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Theme: auto" title="Theme: auto">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </header>
+  <div id="status" class="status wrap" role="status" aria-live="polite"></div>
+  <main id="page" class="wrap"></main>
+  <footer class="wrap foot" id="footer">
+    <noscript>This site needs JavaScript (it runs DuckDB in your browser).</noscript>
+  </footer>
+</body>
+</html>
