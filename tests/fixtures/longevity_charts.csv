@@ -1,0 +1,23 @@
+title,rank,date,artist,url,region,chart,trend,streams
+Alpha,1,2020-01-01,Star One,https://open.spotify.com/track/0ccccccccccccccccccccA,United States,top200,SAME_POSITION,100
+Alpha,1,2020-01-02,Star One,https://open.spotify.com/track/0ccccccccccccccccccccA,United States,top200,SAME_POSITION,100
+Beta,2,2020-01-02,"Star One, Guest",https://open.spotify.com/track/0ccccccccccccccccccccB,United States,top200,NEW_ENTRY,50
+Beta,1,2020-01-03,"Star One, Guest",https://open.spotify.com/track/0ccccccccccccccccccccB,United States,top200,MOVE_UP,60
+Alpha,2,2020-01-03,Star One,https://open.spotify.com/track/0ccccccccccccccccccccA,United States,top200,MOVE_DOWN,90
+Gamma,3,2020-01-03,One Hit,https://open.spotify.com/track/0ccccccccccccccccccccC,United States,top200,NEW_ENTRY,40
+Alpha,1,2020-01-05,Star One,https://open.spotify.com/track/0ccccccccccccccccccccA,United States,top200,MOVE_UP,100
+Gamma,2,2020-01-05,One Hit,https://open.spotify.com/track/0ccccccccccccccccccccC,United States,top200,MOVE_UP,50
+Beta,1,2020-01-06,"Star One, Guest",https://open.spotify.com/track/0ccccccccccccccccccccB,United States,top200,NEW_ENTRY,50
+Alpha,2,2020-01-06,Star One,https://open.spotify.com/track/0ccccccccccccccccccccA,United States,top200,MOVE_DOWN,30
+Alpha,1,2020-01-10,Star One,https://open.spotify.com/track/0ccccccccccccccccccccA,United States,top200,SAME_POSITION,20
+Delta,1,2020-01-11,Star Two,https://open.spotify.com/track/0ccccccccccccccccccccD,United States,top200,NEW_ENTRY,80
+Alpha,2,2020-01-11,Star One,https://open.spotify.com/track/0ccccccccccccccccccccA,United States,top200,MOVE_DOWN,20
+Delta,1,2020-01-12,Star Two,https://open.spotify.com/track/0ccccccccccccccccccccD,United States,top200,SAME_POSITION,90
+Viral,1,2020-01-04,Viral Artist,https://open.spotify.com/track/0ccccccccccccccccccccV,United States,viral50,NEW_ENTRY,
+Alpha,1,2020-01-01,Star One,https://open.spotify.com/track/0ccccccccccccccccccccA,Global,top200,SAME_POSITION,1000
+Delta - Radio Edit,2,2020-01-01,Star Two,https://open.spotify.com/track/0ccccccccccccccccccccE,Global,top200,SAME_POSITION,500
+Alpha,1,2020-01-02,Star One,https://open.spotify.com/track/0ccccccccccccccccccccA,Global,top200,SAME_POSITION,1000
+Delta - Radio Edit,2,2020-01-02,Star Two,https://open.spotify.com/track/0ccccccccccccccccccccE,Global,top200,SAME_POSITION,400
+Zeta,3,2020-01-02,Guest,https://open.spotify.com/track/0ccccccccccccccccccccF,Global,top200,NEW_ENTRY,300
+Alpha,1,2020-01-03,Star One,https://open.spotify.com/track/0ccccccccccccccccccccA,Global,top200,SAME_POSITION,900
+Zeta,2,2020-01-03,Guest,https://open.spotify.com/track/0ccccccccccccccccccccF,Global,top200,MOVE_UP,350
