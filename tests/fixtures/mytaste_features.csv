@@ -1,0 +1,6 @@
+,track_id,artists,album_name,track_name,popularity,duration_ms,explicit,danceability,energy,key,loudness,mode,speechiness,acousticness,instrumentalness,liveness,valence,tempo,time_signature,track_genre
+0,TASTE0000000000000001,Pop Star,Hits,Sunny Hit,80,180000,False,0.70,0.80,1,-5.0,1,0.05,0.10,0.00,0.10,0.90,120.0,4,pop
+1,TASTE0000000000000001,Pop Star,Hits,Sunny Hit,80,180000,False,0.70,0.80,1,-5.0,1,0.05,0.10,0.00,0.10,0.90,120.0,4,dance
+2,TASTE0000000000000002,Sad Singer,Tears,Rainy Ballad,40,200000,False,0.30,0.30,4,-12.0,0,0.04,0.80,0.10,0.10,0.20,70.0,4,acoustic
+3,TASTE0000000000000003,Indie Band,Basement,Deep Cut,20,240000,False,0.50,0.60,7,-8.0,1,0.06,0.30,0.20,0.20,0.50,110.0,4,indie
+4,TASTE0000000000000004,World Act,Planet,Global Smash,90,200000,True,0.80,0.90,9,-4.0,1,0.10,0.05,0.00,0.30,0.60,128.0,4,edm
