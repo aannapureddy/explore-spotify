@@ -1,4 +1,4 @@
-// DuckDB-WASM bootstrap: one in-browser database whose views read the exported Parquet over HTTP.
+// DuckDB-WASM bootstrap: one in-browser database; datasets are fetched and registered on first use.
 import * as duckdb from "duckdb";
 
 // Relative to the page, so the site works under any sub-path (e.g. /explore-spotify/ on GitHub Pages).
@@ -21,7 +21,6 @@ export function getDB() {
 }
 
 async function init() {
-  const manifest = await getManifest();
   const bundle = await duckdb.selectBundle(duckdb.getJsDelivrBundles());
   // Workers must be same-origin: wrap the CDN worker script in a tiny blob that imports it.
   const workerUrl = URL.createObjectURL(
@@ -33,11 +32,41 @@ async function init() {
   URL.revokeObjectURL(workerUrl);
   await db.open({ query: { castBigIntToDouble: true, castDecimalToDouble: true } });
   const conn = await db.connect();
-  for (const d of manifest.datasets) {
-    await db.registerFileURL(d.file, new URL(d.file, DATA_URL).href, duckdb.DuckDBDataProtocol.HTTP, false);
-    await conn.query(`CREATE OR REPLACE VIEW "${d.name}" AS SELECT * FROM read_parquet('${d.file}')`);
-  }
+  const manifest = await getManifest();
   return { db, conn, manifest, version: await db.getVersion() };
+}
+
+// Datasets are loaded lazily, the first time a query mentions them. Each file is fetched whole (in
+// parallel, through the browser's HTTP cache) and registered as an in-memory buffer: for files this
+// small that is ~10x faster than DuckDB's sequential HTTP range requests, and a page only pays for the
+// datasets it actually reads (the map needs 0.5 MB of the 10 MB).
+const loaded = new Map(); // dataset name -> Promise<void>
+
+function load(d) {
+  if (!loaded.has(d.name)) {
+    const p = (async () => {
+      const r = await fetch(new URL(d.file, DATA_URL));
+      if (!r.ok) throw new Error(`data/${d.file}: HTTP ${r.status}`);
+      const buf = new Uint8Array(await r.arrayBuffer());
+      const { db, conn } = await getDB();
+      await db.registerFileBuffer(d.file, buf);
+      await conn.query(`CREATE OR REPLACE VIEW "${d.name}" AS SELECT * FROM read_parquet('${d.file}')`);
+    })();
+    p.catch(() => loaded.delete(d.name)); // allow a retry after a network error
+    loaded.set(d.name, p);
+  }
+  return loaded.get(d.name);
+}
+
+// Catalog queries (SHOW TABLES, information_schema, duckdb_tables(), ...) should see every dataset.
+const CATALOG = /\b(show|describe|summarize|information_schema|duckdb_\w+|pg_catalog)\b/i;
+
+/** Make sure every dataset referenced in `sql` is registered (all of them for catalog queries). */
+export async function ensureFor(sql) {
+  const manifest = await getManifest();
+  const all = CATALOG.test(sql);
+  const needed = manifest.datasets.filter((d) => all || new RegExp(`\\b${d.name}\\b`, "i").test(sql));
+  await Promise.all(needed.map(load));
 }
 
 // Arrow type ids (apache-arrow `Type` enum).
@@ -67,7 +96,7 @@ export function toRows(table) {
 
 /** Run a query (optionally with `?` parameters) and return plain rows. */
 export async function query(sql, params = []) {
-  const { conn } = await getDB();
+  const [{ conn }] = await Promise.all([getDB(), ensureFor(sql)]);
   if (!params.length) return toRows(await conn.query(sql));
   const stmt = await conn.prepare(sql);
   try {
@@ -82,7 +111,7 @@ export async function query(sql, params = []) {
  * Returns { columns: [{name, type}], rows, truncated }.
  */
 export async function queryLimited(sql, limit) {
-  const { conn } = await getDB();
+  const [{ conn }] = await Promise.all([getDB(), ensureFor(sql)]);
   const reader = await conn.send(sql);
   const rows = [];
   let columns = null;
