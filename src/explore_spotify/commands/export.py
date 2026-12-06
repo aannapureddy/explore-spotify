@@ -66,3 +66,19 @@ def site_cmd(
         f"[green]Wrote[/] {len(manifest['datasets'])} datasets to {out} "
         f"({manifest['total_bytes'] / 1e6:.1f} MB)"
     )
+
+
+@app.command("verify-site")
+def verify_site_cmd(
+    out: Path = typer.Argument(Path("site/data"), help="Exported site data folder to check."),
+) -> None:
+    """Fail (exit 1) if the exported site data contains anything not provably public."""
+    from explore_spotify.export import verify_site
+
+    con = db.connect(read_only=True)
+    problems = verify_site(con, out)
+    if problems:
+        for p in problems:
+            console.print(f"[red]✗[/] {p}")
+        raise typer.Exit(1)
+    console.print(f"[green]OK[/] {out}: every dataset comes from public tables only")

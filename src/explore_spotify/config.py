@@ -15,6 +15,8 @@ class Settings(BaseSettings):
 
     data_dir: Path = Path("data")
     db_path: Path | None = None
+    # Optional DuckDB memory cap, e.g. "6GB" (useful on CI runners); DuckDB spills to disk beyond it.
+    duckdb_memory_limit: str | None = None
 
     spotify_client_id: str | None = Field(
         default=None, validation_alias=AliasChoices("SPOTIPY_CLIENT_ID", "EXPLORE_SPOTIFY_SPOTIFY_CLIENT_ID")
