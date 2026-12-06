@@ -361,7 +361,7 @@ requires-dist = [
     { name = "scikit-learn", specifier = ">=1.5" },
     { name = "scipy", specifier = ">=1.13" },
     { name = "spotipy", specifier = ">=2.24" },
-    { name = "streamlit", specifier = ">=1.38" },
+    { name = "streamlit", specifier = ">=1.68" },
     { name = "typer", specifier = ">=0.12" },
 ]
 provides-extras = ["kaggle"]
