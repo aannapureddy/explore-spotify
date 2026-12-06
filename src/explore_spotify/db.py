@@ -33,7 +33,11 @@ def connect(path: str | Path | None = None, *, read_only: bool = False) -> duckd
         if read_only and not Path(path).exists():
             # A read-only open of a missing file fails; create an initialised empty DB first.
             init_db(path).close()
-    return duckdb.connect(str(path), read_only=read_only)
+    con = duckdb.connect(str(path), read_only=read_only)
+    limit = get_settings().duckdb_memory_limit
+    if limit:
+        con.execute(f"SET memory_limit = '{limit}'")
+    return con
 
 
 def _sql_files(subdir: str) -> list[tuple[str, str]]:

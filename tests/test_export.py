@@ -133,3 +133,34 @@ def test_cli_export_site(db_file, tmp_path):
     result = CliRunner().invoke(app, ["export", "site", "--out", str(out), "--budget-mb", "0.00001"])
     assert result.exit_code == 1
     assert "budget" in result.output
+
+
+def test_verify_site_flags_private_sources_and_stray_files(con, tmp_path):
+    import json
+
+    from explore_spotify.export import MANIFEST, verify_site
+
+    out = tmp_path / "data"
+    out.mkdir()
+    (out / MANIFEST).write_text(
+        json.dumps(
+            {
+                "datasets": [
+                    {"name": "ok", "file": "ok.parquet", "sources": ["countries"]},
+                    {"name": "bad", "file": "bad.parquet", "sources": ["plays"]},
+                ]
+            }
+        )
+    )
+    (out / "ok.parquet").write_bytes(b"")
+    (out / "bad.parquet").write_bytes(b"")
+    (out / "stray.parquet").write_bytes(b"")
+    problems = verify_site(con, out)
+    assert any("'plays' is private" in p for p in problems)
+    assert any("stray.parquet" in p for p in problems)
+    (out / "stray.parquet").unlink()
+    (out / MANIFEST).write_text(
+        json.dumps({"datasets": [{"name": "ok", "file": "ok.parquet", "sources": ["countries"]}]})
+    )
+    (out / "bad.parquet").unlink()
+    assert verify_site(con, out) == []

@@ -348,3 +348,32 @@ def _remove_stale(out: Path, keep: set[str]) -> None:
         name = entry.get("file") if isinstance(entry, dict) else None
         if name and name not in keep and "/" not in name and name.endswith(".parquet"):
             (out / name).unlink(missing_ok=True)
+
+
+def verify_site(con: duckdb.DuckDBPyConnection, out: Path) -> list[str]:
+    """Independent pre-deploy check of an exported ``site/data`` folder. Returns a list of problems.
+
+    * every dataset's declared sources must be registered ``public`` right now;
+    * the folder may contain only ``manifest.json`` and the Parquet files the manifest lists.
+    """
+    out = Path(out)
+    manifest_path = out / MANIFEST
+    if not manifest_path.exists():
+        return [f"missing {manifest_path}"]
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    registry = {
+        str(t).lower(): v
+        for t, v in con.execute("SELECT table_name, visibility FROM table_registry").fetchall()
+    }
+    problems = []
+    listed = {MANIFEST}
+    for entry in manifest.get("datasets", []):
+        listed.add(entry["file"])
+        for src in entry.get("sources", []):
+            vis = registry.get(src.lower())
+            if vis != "public":
+                problems.append(f"{entry['name']}: source {src!r} is {vis or 'unregistered'}")
+    for f in out.iterdir():
+        if f.name not in listed:
+            problems.append(f"unexpected file in {out}: {f.name}")
+    return problems

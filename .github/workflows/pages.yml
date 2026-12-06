@@ -1,0 +1,79 @@
+name: Deploy site
+
+# Rebuilds the public DuckDB-WASM site from the public datasets (Kaggle Spotify Charts dump +
+# Hugging Face tracks dataset) and deploys it to GitHub Pages. No personal data is ever involved:
+# the export is allowlisted and `export verify-site` re-checks every source is registered public.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "site/**"
+      - "src/explore_spotify/export.py"
+      - "src/explore_spotify/sql/**"
+      - "src/explore_spotify/ingest/charts.py"
+      - "src/explore_spotify/ingest/tracks.py"
+      - ".github/workflows/pages.yml"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      EXPLORE_SPOTIFY_DATA_DIR: ${{ github.workspace }}/data
+      # Runners have 16 GB RAM; DuckDB spills to disk past this cap.
+      EXPLORE_SPOTIFY_DUCKDB_MEMORY_LIMIT: 6GB
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --locked --python 3.12
+
+      - name: Cache raw downloads
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: raw-datasets-v1
+
+      - name: Build database from public datasets
+        run: |
+          uv run explore-spotify init
+          uv run explore-spotify ingest tracks
+          uv run explore-spotify ingest charts
+          # The charts zip is extracted into data/raw; drop the 3.5 GB CSV once loaded to save disk.
+          rm -f data/raw/charts/*.csv
+          uv run explore-spotify build
+          uv run explore-spotify doctor
+
+      - name: Export site data
+        run: |
+          uv run explore-spotify export site --out site/data
+          uv run explore-spotify export verify-site site/data
+          du -sh site/data
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
