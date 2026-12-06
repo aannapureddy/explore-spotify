@@ -1,0 +1,4 @@
+,track_id,artists,album_name,track_name,popularity,duration_ms,explicit,danceability,energy,key,loudness,mode,speechiness,acousticness,instrumentalness,liveness,valence,tempo,time_signature,track_genre
+0,CSND000000000000000001,Sunny Band,Bright,Happy Song,80,200000,False,0.7,0.8,0,-5.0,1,0.05,0.1,0.0,0.1,0.9,120.0,4,pop
+1,CSND000000000000000002,Rainy Duo,Grey,Sad Song,60,240000,False,0.4,0.3,9,-12.0,0,0.03,0.8,0.0,0.1,0.1,80.0,4,acoustic
+2,CSND000000000000000003,Static,Hiss,White Noise,10,600000,False,0.5,0.5,7,-20.0,1,0.5,0.5,0.9,0.1,0.5,0.0,0,sleep
